@@ -47,3 +47,38 @@ The Task Manager frontend now has the required basic route structure:
 * Add Task page
 * About page
 
+## Prompt 2 — Build Basic Task Manager Functionality
+
+**Tool Used:** Codex Agent
+
+### Prompt
+
+I am building a task manager app frontend where you can view your current tasks and add a new task. Go through the "week1-frontend-app" folder and add the basic task manager functionality.
+
+The app should show the current tasks on the Task List page and have a form on the Add Task page to create a new task. Add simple client-side validation for the form. Store the tasks in React state for now. Do not add backend logic yet.
+
+### AI Response Summary
+
+Codex Agent inspected the existing frontend project and added the basic task manager functionality. It created a task type, reusable task components, a task list page, and an add-task form with validation. The task data is currently managed using React state.
+
+### My Review
+
+I reviewed the generated code and confirmed that it stays within the Week 1 frontend scope. The implementation focuses only on frontend functionality and does not add backend, database, authentication, or API logic.
+
+### Changes Accepted
+
+* Added a task data type.
+* Added reusable `TaskCard` and `TaskForm` components.
+* Updated the Task List page to display current tasks.
+* Updated the Add Task page to add new tasks.
+* Added client-side validation for the task form.
+* Stored task data using React state.
+* Added mark complete and delete functionality for tasks.
+
+### Changes Rejected or Modified
+
+No backend or persistent storage was added because the current task is only for Week 1 frontend fundamentals. API and backend CRUD functionality will be handled later.
+
+### Final Result
+
+The Task Manager frontend can now display current tasks, add a new task through a validated form, mark tasks complete or incomplete, and delete tasks. This completes the basic task manager functionality for the Week 1 frontend task.
