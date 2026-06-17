@@ -1,16 +1,16 @@
 import { useNavigate } from 'react-router-dom';
 import TaskForm from '../components/TaskForm';
-import type { Task } from '../types/task';
+import type { NewTask } from '../types/task';
 
 type AddTaskProps = {
-  onAddTask: (task: Task) => void;
+  onAddTask: (task: NewTask) => Promise<void>;
 };
 
 export default function AddTask({ onAddTask }: AddTaskProps) {
   const navigate = useNavigate();
 
-  const handleAddTask = (task: Task) => {
-    onAddTask(task);
+  const handleAddTask = async (task: NewTask) => {
+    await onAddTask(task);
     navigate('/tasks');
   };
 

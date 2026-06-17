@@ -82,3 +82,38 @@ No backend or persistent storage was added because the current task is only for 
 ### Final Result
 
 The Task Manager frontend can now display current tasks, add a new task through a validated form, mark tasks complete or incomplete, and delete tasks. This completes the basic task manager functionality for the Week 1 frontend task.
+
+## Prompt 3 — Add Mock API Communication
+
+**Tool Used:** Codex Agent
+
+### Prompt
+
+I am building a task manager app frontend where you can view your current tasks and add a new task. Go through the "week1-frontend-app" folder and add mock API communication for the tasks.
+
+The app should load tasks through an async API file instead of directly using hardcoded state. Add loading, error, success, and empty states. Keep it frontend-only for now and do not add any backend logic.
+
+### AI Response Summary
+
+Codex Agent added a mock task API layer with async functions for loading, creating, updating, and deleting tasks. It updated the app so task operations go through the mock API instead of being handled directly inside the UI.
+
+### My Review
+
+I reviewed the changes and confirmed that the implementation stays within the Week 1 frontend scope. The mock API simulates backend communication while keeping the app frontend-only until the backend phase.
+
+### Changes Accepted
+
+* Added a mock task API file.
+* Loaded tasks asynchronously through the API layer.
+* Added loading state while tasks are being fetched.
+* Added error handling for failed task operations.
+* Added success messages after task actions.
+* Updated add, complete, and delete actions to use async API functions.
+
+### Changes Rejected or Modified
+
+No real backend, database, authentication, or persistent storage was added because these are not part of the current Week 1 task.
+
+### Final Result
+
+The Task Manager frontend now simulates API communication for task loading, creation, updates, and deletion. It also handles loading, error, success, and empty states.

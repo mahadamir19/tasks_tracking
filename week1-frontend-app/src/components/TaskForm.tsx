@@ -1,8 +1,8 @@
-import { useState } from 'react';
-import type { Task, TaskPriority } from '../types/task';
+import { useState, type FormEvent } from 'react';
+import type { NewTask, TaskPriority } from '../types/task';
 
 type TaskFormProps = {
-  onAddTask: (task: Task) => void;
+  onAddTask: (task: NewTask) => Promise<void> | void;
 };
 
 type FormErrors = {
@@ -17,6 +17,7 @@ export default function TaskForm({ onAddTask }: TaskFormProps) {
   const [priority, setPriority] = useState<TaskPriority>('medium');
   const [dueDate, setDueDate] = useState('');
   const [errors, setErrors] = useState<FormErrors>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const validateForm = () => {
     const newErrors: FormErrors = {};
@@ -50,29 +51,32 @@ export default function TaskForm({ onAddTask }: TaskFormProps) {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     if (!validateForm()) {
       return;
     }
 
-    const newTask: Task = {
-      id: Date.now(),
+    const newTask: NewTask = {
       title: title.trim(),
       description: description.trim() || 'No description provided.',
       priority,
       dueDate,
-      completed: false,
     };
 
-    onAddTask(newTask);
+    try {
+      setIsSubmitting(true);
+      await onAddTask(newTask);
 
-    setTitle('');
-    setDescription('');
-    setPriority('medium');
-    setDueDate('');
-    setErrors({});
+      setTitle('');
+      setDescription('');
+      setPriority('medium');
+      setDueDate('');
+      setErrors({});
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -124,7 +128,9 @@ export default function TaskForm({ onAddTask }: TaskFormProps) {
         {errors.dueDate && <p className="error-message">{errors.dueDate}</p>}
       </div>
 
-      <button type="submit">Add Task</button>
+      <button type="submit" disabled={isSubmitting}>
+        {isSubmitting ? 'Adding Task...' : 'Add Task'}
+      </button>
     </form>
   );
 }
