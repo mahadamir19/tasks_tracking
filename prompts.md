@@ -151,3 +151,41 @@ No functional changes were added in this step because the purpose was only to co
 ### Final Result
 
 The project now has ESLint and Prettier configured, and the codebase has a clean lint pass.
+
+
+## Prompt 5 — Add Frontend Unit Tests
+
+**Tool Used:** Codex Agent
+
+**Date:** [Add date]
+
+### Prompt
+
+I am building a task manager app frontend for my Week 1 task. Go through the "week1-frontend-app" folder and add frontend unit tests.
+
+Add tests for the task card and task form components using Vitest and React Testing Library. The tests should check that task details render correctly, form validation works, and a valid task can be submitted.
+
+### AI Response Summary
+
+Codex Agent added the testing setup for Vitest and React Testing Library. It created unit tests for the task card and task form components and added a test script to the project.
+
+### My Review
+
+I reviewed the generated tests and confirmed that they cover important frontend behavior instead of only checking if components render. The tests validate task display, button actions, form validation, and valid form submission.
+
+### Changes Accepted
+
+* Installed Vitest and React Testing Library dependencies.
+* Added test setup configuration.
+* Added unit tests for `TaskCard`.
+* Added unit tests for `TaskForm`.
+* Added tests for validation errors.
+* Added a test for successful task submission.
+
+### Changes Rejected or Modified
+
+No backend or API integration tests were added because Week 1 only requires frontend unit tests. Backend and integration testing will be handled in later weeks.
+
+### Final Result
+
+The project now has frontend unit tests using Vitest and React Testing Library. The tests cover task rendering, form validation, button actions, and valid task submission.
