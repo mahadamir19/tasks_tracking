@@ -117,3 +117,37 @@ No real backend, database, authentication, or persistent storage was added becau
 ### Final Result
 
 The Task Manager frontend now simulates API communication for task loading, creation, updates, and deletion. It also handles loading, error, success, and empty states.
+
+## Prompt 4 — Configure ESLint and Prettier
+
+**Tool Used:** Codex Agent
+
+### Prompt
+
+I am building a task manager app frontend for my Week 1 task. Go through the "week1-frontend-app" folder and configure ESLint and Prettier properly.
+
+Make sure the project has formatting rules, a format command, and a lint command. Run the formatter and help fix any lint issues so the project has a clean lint pass.
+
+### AI Response Summary
+
+Codex Agent reviewed the existing project setup and helped configure Prettier alongside the existing ESLint setup. It added formatting configuration and ensured the project could be formatted and linted consistently.
+
+### My Review
+
+I reviewed the configuration and confirmed that it only affects code quality and formatting. No application logic was changed unnecessarily.
+
+### Changes Accepted
+
+* Added Prettier configuration.
+* Added Prettier ignore rules.
+* Added or verified the format script in `package.json`.
+* Ran formatting on the project files.
+* Ran lint checks and fixed issues where needed.
+
+### Changes Rejected or Modified
+
+No functional changes were added in this step because the purpose was only to configure formatting and linting.
+
+### Final Result
+
+The project now has ESLint and Prettier configured, and the codebase has a clean lint pass.

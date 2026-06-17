@@ -1,11 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Route, Routes } from 'react-router-dom';
-import {
-  createTask,
-  deleteTask,
-  getTasks,
-  updateTask,
-} from './api/tasks';
+import { createTask, deleteTask, getTasks, updateTask } from './api/tasks';
 import Layout from './components/Layout';
 import About from './pages/About';
 import AddTask from './pages/AddTask';
@@ -67,9 +62,7 @@ function App() {
       });
 
       setTasks((currentTasks) =>
-        currentTasks.map((task) =>
-          task.id === taskId ? updatedTask : task
-        )
+        currentTasks.map((task) => (task.id === taskId ? updatedTask : task))
       );
 
       setSuccessMessage('Task updated successfully.');
