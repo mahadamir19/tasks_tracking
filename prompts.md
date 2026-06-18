@@ -157,8 +157,6 @@ The project now has ESLint and Prettier configured, and the codebase has a clean
 
 **Tool Used:** Codex Agent
 
-**Date:** [Add date]
-
 ### Prompt
 
 I am building a task manager app frontend for my Week 1 task. Go through the "week1-frontend-app" folder and add frontend unit tests.
@@ -189,3 +187,78 @@ No backend or API integration tests were added because Week 1 only requires fron
 ### Final Result
 
 The project now has frontend unit tests using Vitest and React Testing Library. The tests cover task rendering, form validation, button actions, and valid task submission.
+
+## Prompt 6 — Set Up Backend Server
+
+**Tool Used:** Codex Agent
+
+### Prompt
+
+I am starting Week 2 of my task manager app. Go through the backend folder and set up a basic Express TypeScript backend.
+
+Create a simple backend server with a health route so I can confirm the backend is running. Keep it clean and minimal for now. Do not add database, authentication, or CRUD logic yet.
+
+### AI Response Summary
+
+Codex Agent helped scaffold the backend project using Express and TypeScript. It added a basic server setup, Express app configuration, CORS support, JSON parsing, and a `/health` route.
+
+### My Review
+
+I reviewed the setup and confirmed that the backend runs separately from the frontend. The implementation is minimal and only verifies that the backend server is working before adding database and CRUD functionality.
+
+### Changes Accepted
+
+- Initialized backend Node.js project.
+- Added Express with TypeScript support.
+- Added CORS configuration for the frontend.
+- Added JSON request body parsing.
+- Added `/health` route.
+- Added a fallback 404 route.
+- Added development, build, and start scripts.
+
+### Changes Rejected or Modified
+
+No database, ORM, authentication, or task CRUD routes were added yet because this step was only for backend scaffolding.
+
+### Final Result
+
+The backend server now runs successfully and exposes a `/health` endpoint that confirms the server is working.
+
+
+## Prompt 7 — Set Up Prisma ORM and Database Models
+
+**Tool Used:** Codex Agent
+
+### Prompt
+
+I am working on Week 2 of my task manager app backend. Go through the backend folder and set up Prisma with SQLite.
+
+Add database models for User and Task, where one user can have many tasks. Create the migration and add seed data so I can verify the database is working. Keep it focused on ORM setup only and do not add CRUD routes yet.
+
+### AI Response Summary
+
+Codex Agent helped set up Prisma ORM with a SQLite database. It added the User and Task models, created a one-to-many relationship between users and tasks, added migration support, and created seed data for testing the database.
+
+### My Review
+
+I reviewed the Prisma schema and confirmed that it matches the Week 2 backend requirement of using an ORM and modeling at least one relationship. The setup remains focused on the database layer and does not add CRUD API routes yet.
+
+### Changes Accepted
+
+* Installed Prisma and Prisma Client.
+* Configured SQLite as the database.
+* Added User model.
+* Added Task model.
+* Added User to Task one-to-many relationship.
+* Created initial database migration.
+* Added Prisma client setup.
+* Added seed data.
+* Added database health check route.
+
+### Changes Rejected or Modified
+
+No task CRUD routes were added in this step because this task was only for ORM and database setup. CRUD endpoints will be implemented in the next backend step.
+
+### Final Result
+
+The backend now has Prisma ORM configured with a SQLite database, User and Task tables, a User to Task relationship, seed data, and a database health check endpoint.
