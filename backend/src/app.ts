@@ -1,6 +1,7 @@
 import cors from 'cors';
 import express from 'express';
 import prisma from './lib/prisma';
+import taskRoutes from './routes/taskRoutes';
 
 const app = express();
 
@@ -17,6 +18,7 @@ app.get('/', (_req, res) => {
     message: 'Task Manager Backend API is running',
     health: '/health',
     databaseHealth: '/health/db',
+    tasks: '/api/tasks',
   });
 });
 
@@ -43,6 +45,8 @@ app.get('/health/db', async (_req, res) => {
     });
   }
 });
+
+app.use('/api/tasks', taskRoutes);
 
 app.use((_req, res) => {
   res.status(404).json({

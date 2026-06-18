@@ -262,3 +262,44 @@ No task CRUD routes were added in this step because this task was only for ORM a
 ### Final Result
 
 The backend now has Prisma ORM configured with a SQLite database, User and Task tables, a User to Task relationship, seed data, and a database health check endpoint.
+
+## Prompt 8 — Add Task CRUD REST API
+
+**Tool Used:** Codex Agent
+
+**Date:** [Add date]
+
+### Prompt
+
+I am working on Week 2 of my task manager backend. Go through the backend folder and add CRUD REST API routes for tasks.
+
+Add routes to create, read, update, and delete tasks using Prisma. Validate request bodies, return correct HTTP status codes, and keep the User to Task relationship working. Do not add authentication yet.
+
+### AI Response Summary
+
+Codex Agent added REST API routes for task management. It created endpoints for listing tasks, fetching a single task, creating a task, updating a task, and deleting a task. It also added request validation and connected the routes to the existing Prisma User and Task models.
+
+### My Review
+
+I reviewed the implementation and confirmed that it matches the Week 2 backend scope. The API uses Prisma for database operations, validates incoming data, handles missing resources, and returns appropriate HTTP status codes.
+
+### Changes Accepted
+
+* Added task routes under `/api/tasks`.
+* Added `GET /api/tasks`.
+* Added `GET /api/tasks/:id`.
+* Added `POST /api/tasks`.
+* Added `PUT /api/tasks/:id`.
+* Added `DELETE /api/tasks/:id`.
+* Added Zod validation for create and update requests.
+* Added checks for invalid task IDs.
+* Added checks for missing users and missing tasks.
+* Added correct response codes such as 200, 201, 400, 404, and 500.
+
+### Changes Rejected or Modified
+
+Authentication and authorization were not added because they belong to Week 3. The API currently uses `userId` directly to preserve the User to Task relationship until authentication is implemented.
+
+### Final Result
+
+The backend now exposes a complete Task CRUD REST API using Express, Prisma, SQLite, and Zod validation.
