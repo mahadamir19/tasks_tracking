@@ -10,10 +10,7 @@ const dueDateSchema = z
   });
 
 export const createTaskSchema = z.object({
-  title: z
-    .string()
-    .trim()
-    .min(3, 'Title must be at least 3 characters long.'),
+  title: z.string().trim().min(3, 'Title must be at least 3 characters long.'),
   description: z.string().trim().optional(),
   priority: prioritySchema.default('medium'),
   dueDate: dueDateSchema,

@@ -303,3 +303,39 @@ Authentication and authorization were not added because they belong to Week 3. T
 ### Final Result
 
 The backend now exposes a complete Task CRUD REST API using Express, Prisma, SQLite, and Zod validation.
+
+## Prompt 9 — Configure Backend Linting and Formatting
+
+**Tool Used:** Codex Agent
+
+### Prompt
+
+I am working on Week 2 of my task manager backend. Go through the backend folder and configure ESLint and Prettier for the Express TypeScript backend.
+
+Add lint and format scripts, set up formatting rules, and make sure the backend has a clean lint pass. Do not change the API logic unless needed to fix linting issues.
+
+### AI Response Summary
+
+Codex Agent helped configure ESLint and Prettier for the backend project. It added linting and formatting configuration files, updated package scripts, and helped ensure the backend code followed consistent formatting and linting rules.
+
+### My Review
+
+I reviewed the changes and confirmed that they only affect code quality and formatting. The existing backend API behavior was not changed.
+
+### Changes Accepted
+
+* Added ESLint configuration for the TypeScript backend.
+* Added Prettier configuration.
+* Added Prettier ignore rules.
+* Added lint and format scripts.
+* Ran formatting on backend files.
+* Ran linting and fixed issues where needed.
+* Confirmed the backend still builds successfully.
+
+### Changes Rejected or Modified
+
+No new API routes, database models, authentication, or business logic were added in this step because the goal was only backend linting and formatting.
+
+### Final Result
+
+The backend now has ESLint and Prettier configured, and the codebase passes formatting, linting, and build checks.

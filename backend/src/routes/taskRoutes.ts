@@ -1,6 +1,9 @@
 import { Router } from 'express';
 import prisma from '../lib/prisma';
-import { createTaskSchema, updateTaskSchema } from '../validators/taskValidator';
+import {
+  createTaskSchema,
+  updateTaskSchema,
+} from '../validators/taskValidator';
 
 const router = Router();
 

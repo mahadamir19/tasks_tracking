@@ -14,7 +14,8 @@ async function main() {
         create: [
           {
             title: 'Set up backend database',
-            description: 'Configure Prisma, SQLite, User model, and Task model.',
+            description:
+              'Configure Prisma, SQLite, User model, and Task model.',
             priority: 'high',
             dueDate: new Date('2026-06-25'),
             completed: false,
