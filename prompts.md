@@ -194,13 +194,13 @@ The project now has frontend unit tests using Vitest and React Testing Library. 
 
 ### Prompt
 
-I am starting Week 2 of my task manager app. Go through the backend folder and set up a basic Express TypeScript backend.
+I am starting Week 2 of my task manager app. Go through the backend folder and set up a basic NestJS TypeScript backend.
 
 Create a simple backend server with a health route so I can confirm the backend is running. Keep it clean and minimal for now. Do not add database, authentication, or CRUD logic yet.
 
 ### AI Response Summary
 
-Codex Agent helped scaffold the backend project using Express and TypeScript. It added a basic server setup, Express app configuration, CORS support, JSON parsing, and a `/health` route.
+Codex Agent helped scaffold the backend project using NestJS and TypeScript. It added a basic NestJS server setup, root application module, controller structure, CORS support, and a `/health` route.
 
 ### My Review
 
@@ -208,13 +208,14 @@ I reviewed the setup and confirmed that the backend runs separately from the fro
 
 ### Changes Accepted
 
-- Initialized backend Node.js project.
-- Added Express with TypeScript support.
-- Added CORS configuration for the frontend.
-- Added JSON request body parsing.
-- Added `/health` route.
-- Added a fallback 404 route.
-- Added development, build, and start scripts.
+* Initialized backend Node.js project.
+* Added NestJS with TypeScript support.
+* Added root application module.
+* Added basic controller setup.
+* Added CORS configuration for the frontend.
+* Added `/health` route.
+* Added fallback handling through the NestJS application structure.
+* Added development, build, and start scripts.
 
 ### Changes Rejected or Modified
 
@@ -224,20 +225,19 @@ No database, ORM, authentication, or task CRUD routes were added yet because thi
 
 The backend server now runs successfully and exposes a `/health` endpoint that confirms the server is working.
 
-
 ## Prompt 7 — Set Up Prisma ORM and Database Models
 
 **Tool Used:** Codex Agent
 
 ### Prompt
 
-I am working on Week 2 of my task manager app backend. Go through the backend folder and set up Prisma with SQLite.
+I am working on Week 2 of my task manager app backend. Go through the backend folder and set up Prisma with SQLite for the NestJS backend.
 
 Add database models for User and Task, where one user can have many tasks. Create the migration and add seed data so I can verify the database is working. Keep it focused on ORM setup only and do not add CRUD routes yet.
 
 ### AI Response Summary
 
-Codex Agent helped set up Prisma ORM with a SQLite database. It added the User and Task models, created a one-to-many relationship between users and tasks, added migration support, and created seed data for testing the database.
+Codex Agent helped set up Prisma ORM with a SQLite database. It added the User and Task models, created a one-to-many relationship between users and tasks, added migration support, created seed data for testing the database, and connected Prisma to the NestJS backend through a Prisma service/module setup.
 
 ### My Review
 
@@ -252,6 +252,8 @@ I reviewed the Prisma schema and confirmed that it matches the Week 2 backend re
 * Added User to Task one-to-many relationship.
 * Created initial database migration.
 * Added Prisma client setup.
+* Added Prisma service for NestJS dependency injection.
+* Added Prisma module to expose the database service.
 * Added seed data.
 * Added database health check route.
 
@@ -261,7 +263,7 @@ No task CRUD routes were added in this step because this task was only for ORM a
 
 ### Final Result
 
-The backend now has Prisma ORM configured with a SQLite database, User and Task tables, a User to Task relationship, seed data, and a database health check endpoint.
+The backend now has Prisma ORM configured with a SQLite database, User and Task tables, a User to Task relationship, seed data, a Prisma service/module setup, and a database health check endpoint.
 
 ## Prompt 8 — Add Task CRUD REST API
 
@@ -271,21 +273,24 @@ The backend now has Prisma ORM configured with a SQLite database, User and Task 
 
 ### Prompt
 
-I am working on Week 2 of my task manager backend. Go through the backend folder and add CRUD REST API routes for tasks.
+I am working on Week 2 of my task manager backend. Go through the backend folder and add CRUD REST API routes for tasks using NestJS.
 
-Add routes to create, read, update, and delete tasks using Prisma. Validate request bodies, return correct HTTP status codes, and keep the User to Task relationship working. Do not add authentication yet.
+Add routes to create, read, update, and delete tasks using Prisma. Use a NestJS controller and service structure, validate request bodies, return correct HTTP status codes, and keep the User to Task relationship working. Do not add authentication yet.
 
 ### AI Response Summary
 
-Codex Agent added REST API routes for task management. It created endpoints for listing tasks, fetching a single task, creating a task, updating a task, and deleting a task. It also added request validation and connected the routes to the existing Prisma User and Task models.
+Codex Agent added REST API routes for task management using NestJS. It created a Tasks module, controller, and service for listing tasks, fetching a single task, creating a task, updating a task, and deleting a task. It also added request validation and connected the service logic to the existing Prisma User and Task models.
 
 ### My Review
 
-I reviewed the implementation and confirmed that it matches the Week 2 backend scope. The API uses Prisma for database operations, validates incoming data, handles missing resources, and returns appropriate HTTP status codes.
+I reviewed the implementation and confirmed that it matches the Week 2 backend scope. The API uses NestJS routing, Prisma for database operations, validates incoming data, handles missing resources, and returns appropriate HTTP status codes.
 
 ### Changes Accepted
 
 * Added task routes under `/api/tasks`.
+* Added Tasks module.
+* Added Tasks controller.
+* Added Tasks service.
 * Added `GET /api/tasks`.
 * Added `GET /api/tasks/:id`.
 * Added `POST /api/tasks`.
@@ -295,6 +300,7 @@ I reviewed the implementation and confirmed that it matches the Week 2 backend s
 * Added checks for invalid task IDs.
 * Added checks for missing users and missing tasks.
 * Added correct response codes such as 200, 201, 400, 404, and 500.
+* Kept Prisma connected through the NestJS Prisma service.
 
 ### Changes Rejected or Modified
 
@@ -302,7 +308,7 @@ Authentication and authorization were not added because they belong to Week 3. T
 
 ### Final Result
 
-The backend now exposes a complete Task CRUD REST API using Express, Prisma, SQLite, and Zod validation.
+The backend now exposes a complete Task CRUD REST API using NestJS, Prisma, SQLite, and Zod validation.
 
 ## Prompt 9 — Configure Backend Linting and Formatting
 
@@ -310,13 +316,13 @@ The backend now exposes a complete Task CRUD REST API using Express, Prisma, SQL
 
 ### Prompt
 
-I am working on Week 2 of my task manager backend. Go through the backend folder and configure ESLint and Prettier for the Express TypeScript backend.
+I am working on Week 2 of my task manager backend. Go through the backend folder and configure ESLint and Prettier for the NestJS TypeScript backend.
 
 Add lint and format scripts, set up formatting rules, and make sure the backend has a clean lint pass. Do not change the API logic unless needed to fix linting issues.
 
 ### AI Response Summary
 
-Codex Agent helped configure ESLint and Prettier for the backend project. It added linting and formatting configuration files, updated package scripts, and helped ensure the backend code followed consistent formatting and linting rules.
+Codex Agent helped configure ESLint and Prettier for the backend project. It added linting and formatting configuration files, updated package scripts, and helped ensure the NestJS backend code followed consistent formatting and linting rules.
 
 ### My Review
 
@@ -339,3 +345,45 @@ No new API routes, database models, authentication, or business logic were added
 ### Final Result
 
 The backend now has ESLint and Prettier configured, and the codebase passes formatting, linting, and build checks.
+
+## Prompt 10 — Add Backend API Tests
+
+**Tool Used:** Codex Agent
+
+### Prompt
+
+I am working on Week 2 of my task manager backend. Go through the backend folder and add backend API tests for the NestJS task routes.
+
+Use Vitest, Supertest, and NestJS testing utilities to test the health routes and the task CRUD API. Add tests for creating, reading, updating, and deleting tasks. Also test validation errors and missing task errors.
+
+### AI Response Summary
+
+Codex Agent added backend API tests using Vitest, Supertest, and NestJS testing utilities. The tests create a NestJS testing application, access the Prisma service through dependency injection, and cover server health, database health, task creation, task listing, fetching a single task, updating a task, deleting a task, validation errors, invalid task IDs, and missing task errors.
+
+### My Review
+
+I reviewed the tests and confirmed that they verify real backend behavior through the NestJS HTTP server instead of only testing isolated functions. The tests reset the database before each case and use Prisma to create controlled test data.
+
+### Changes Accepted
+
+* Added Vitest and Supertest.
+* Added NestJS testing package.
+* Added backend API test script.
+* Added tests for `/health`.
+* Added tests for `/health/db`.
+* Added tests for `GET /api/tasks`.
+* Added tests for `GET /api/tasks/:id`.
+* Added tests for `POST /api/tasks`.
+* Added tests for `PUT /api/tasks/:id`.
+* Added tests for `DELETE /api/tasks/:id`.
+* Added tests for invalid request data.
+* Added tests for invalid and missing task IDs.
+* Updated tests to use the NestJS application instance instead of the old Express app import.
+
+### Changes Rejected or Modified
+
+No frontend tests or authentication tests were added in this step. Authentication and authorization testing will be handled in Week 3 after JWT auth is implemented.
+
+### Final Result
+
+The backend now has API tests for the main NestJS REST endpoints and error paths, completing the testing requirement for the Week 2 backend task.

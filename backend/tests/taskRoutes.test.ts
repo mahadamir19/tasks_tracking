@@ -1,9 +1,25 @@
+import { INestApplication } from '@nestjs/common';
+import { Test } from '@nestjs/testing';
 import request from 'supertest';
-import { afterAll, beforeEach, describe, expect, it } from 'vitest';
-import app from '../src/app';
-import prisma from '../src/lib/prisma';
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 
+import { AppModule } from '../src/app.module';
+import { PrismaService } from '../src/prisma/prisma.service';
+
+let app: INestApplication;
+let prisma: PrismaService;
 let testUserId: number;
+
+beforeAll(async () => {
+  const moduleRef = await Test.createTestingModule({
+    imports: [AppModule],
+  }).compile();
+
+  app = moduleRef.createNestApplication();
+  await app.init();
+
+  prisma = app.get(PrismaService);
+});
 
 beforeEach(async () => {
   await prisma.task.deleteMany();
@@ -22,12 +38,13 @@ beforeEach(async () => {
 afterAll(async () => {
   await prisma.task.deleteMany();
   await prisma.user.deleteMany();
-  await prisma.$disconnect();
+
+  await app.close();
 });
 
 describe('Health routes', () => {
   it('returns backend health status', async () => {
-    const response = await request(app).get('/health');
+    const response = await request(app.getHttpServer()).get('/health');
 
     expect(response.status).toBe(200);
     expect(response.body.status).toBe('ok');
@@ -35,7 +52,7 @@ describe('Health routes', () => {
   });
 
   it('returns database health status', async () => {
-    const response = await request(app).get('/health/db');
+    const response = await request(app.getHttpServer()).get('/health/db');
 
     expect(response.status).toBe(200);
     expect(response.body.status).toBe('ok');
@@ -45,20 +62,22 @@ describe('Health routes', () => {
 
 describe('Task CRUD API', () => {
   it('returns an empty task list initially', async () => {
-    const response = await request(app).get('/api/tasks');
+    const response = await request(app.getHttpServer()).get('/api/tasks');
 
     expect(response.status).toBe(200);
     expect(response.body.data).toEqual([]);
   });
 
   it('creates a task', async () => {
-    const response = await request(app).post('/api/tasks').send({
-      title: 'Create backend tests',
-      description: 'Write API tests using Vitest and Supertest.',
-      priority: 'high',
-      dueDate: '2026-06-30',
-      userId: testUserId,
-    });
+    const response = await request(app.getHttpServer())
+      .post('/api/tasks')
+      .send({
+        title: 'Create backend tests',
+        description: 'Write API tests using Vitest and Supertest.',
+        priority: 'high',
+        dueDate: '2026-06-30',
+        userId: testUserId,
+      });
 
     expect(response.status).toBe(201);
     expect(response.body.message).toBe('Task created successfully.');
@@ -79,7 +98,7 @@ describe('Task CRUD API', () => {
       },
     });
 
-    const response = await request(app).get('/api/tasks');
+    const response = await request(app.getHttpServer()).get('/api/tasks');
 
     expect(response.status).toBe(200);
     expect(response.body.data).toHaveLength(1);
@@ -97,7 +116,9 @@ describe('Task CRUD API', () => {
       },
     });
 
-    const response = await request(app).get(`/api/tasks/${task.id}`);
+    const response = await request(app.getHttpServer()).get(
+      `/api/tasks/${task.id}`
+    );
 
     expect(response.status).toBe(200);
     expect(response.body.data.id).toBe(task.id);
@@ -116,10 +137,12 @@ describe('Task CRUD API', () => {
       },
     });
 
-    const response = await request(app).put(`/api/tasks/${task.id}`).send({
-      completed: true,
-      priority: 'high',
-    });
+    const response = await request(app.getHttpServer())
+      .put(`/api/tasks/${task.id}`)
+      .send({
+        completed: true,
+        priority: 'high',
+      });
 
     expect(response.status).toBe(200);
     expect(response.body.message).toBe('Task updated successfully.');
@@ -138,25 +161,31 @@ describe('Task CRUD API', () => {
       },
     });
 
-    const deleteResponse = await request(app).delete(`/api/tasks/${task.id}`);
+    const deleteResponse = await request(app.getHttpServer()).delete(
+      `/api/tasks/${task.id}`
+    );
 
     expect(deleteResponse.status).toBe(200);
     expect(deleteResponse.body.message).toBe('Task deleted successfully.');
 
-    const fetchResponse = await request(app).get(`/api/tasks/${task.id}`);
+    const fetchResponse = await request(app.getHttpServer()).get(
+      `/api/tasks/${task.id}`
+    );
 
     expect(fetchResponse.status).toBe(404);
     expect(fetchResponse.body.message).toBe('Task not found.');
   });
 
   it('returns 400 for invalid task creation data', async () => {
-    const response = await request(app).post('/api/tasks').send({
-      title: 'Hi',
-      description: 'Invalid because title is too short.',
-      priority: 'high',
-      dueDate: '2026-06-30',
-      userId: testUserId,
-    });
+    const response = await request(app.getHttpServer())
+      .post('/api/tasks')
+      .send({
+        title: 'Hi',
+        description: 'Invalid because title is too short.',
+        priority: 'high',
+        dueDate: '2026-06-30',
+        userId: testUserId,
+      });
 
     expect(response.status).toBe(400);
     expect(response.body.message).toBe('Invalid task data.');
@@ -164,14 +193,16 @@ describe('Task CRUD API', () => {
   });
 
   it('returns 400 for an invalid task id', async () => {
-    const response = await request(app).get('/api/tasks/abc');
+    const response = await request(app.getHttpServer()).get('/api/tasks/abc');
 
     expect(response.status).toBe(400);
     expect(response.body.message).toBe('Task ID must be a positive number.');
   });
 
   it('returns 404 for a missing task', async () => {
-    const response = await request(app).get('/api/tasks/999999');
+    const response = await request(app.getHttpServer()).get(
+      '/api/tasks/999999'
+    );
 
     expect(response.status).toBe(404);
     expect(response.body.message).toBe('Task not found.');
