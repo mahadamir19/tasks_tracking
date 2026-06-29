@@ -121,3 +121,15 @@ button {
   margin: 12px 0;
   font-weight: 600;
 }
+
+.user-info-card {
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 16px;
+  margin-top: 12px;
+}
+
+.user-info-card p {
+  margin: 8px 0;
+}

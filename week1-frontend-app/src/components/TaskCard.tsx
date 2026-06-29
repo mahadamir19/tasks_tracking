@@ -11,18 +11,20 @@ export default function TaskCard({
   onToggleComplete,
   onDeleteTask,
 }: TaskCardProps) {
+  const formattedDueDate = new Date(task.dueDate).toLocaleDateString();
+
   return (
     <div className="task-card">
       <div>
         <h3>{task.title}</h3>
-        <p>{task.description}</p>
+        <p>{task.description || 'No description provided.'}</p>
 
         <p>
           <strong>Priority:</strong> {task.priority}
         </p>
 
         <p>
-          <strong>Due Date:</strong> {task.dueDate}
+          <strong>Due Date:</strong> {formattedDueDate}
         </p>
 
         <p>

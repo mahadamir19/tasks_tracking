@@ -1,80 +1,65 @@
-import type { NewTask, Task } from '../types/task';
+import { apiRequest } from './http';
+import type { NewTask, Task, UpdateTask } from '../types/task';
 
-let mockTasks: Task[] = [
-  {
-    id: 1,
-    title: 'Complete Week 1 routing',
-    description: 'Set up Home, Tasks, Add Task, and About routes.',
-    priority: 'high',
-    dueDate: '2026-06-20',
-    completed: true,
-  },
-  {
-    id: 2,
-    title: 'Build task form',
-    description: 'Create a form with client-side validation.',
-    priority: 'medium',
-    dueDate: '2026-06-22',
-    completed: false,
-  },
-];
-
-const delay = (ms: number) => {
-  return new Promise((resolve) => setTimeout(resolve, ms));
+type TaskListResponse = {
+  data: Task[];
 };
 
-export async function getTasks(): Promise<Task[]> {
-  await delay(500);
-  return [...mockTasks];
+type TaskResponse = {
+  message?: string;
+  data: Task;
+};
+
+type DeleteTaskResponse = {
+  message: string;
+};
+
+export async function getTasks(token: string): Promise<Task[]> {
+  const response = await apiRequest<TaskListResponse>('/api/tasks', {
+    token,
+  });
+
+  return response.data;
 }
 
-export async function createTask(taskInput: NewTask): Promise<Task> {
-  await delay(500);
+export async function createTask(
+  taskInput: NewTask,
+  token: string
+): Promise<Task> {
+  const response = await apiRequest<TaskResponse>('/api/tasks', {
+    method: 'POST',
+    body: taskInput,
+    token,
+  });
 
-  const newTask: Task = {
-    id: Date.now(),
-    ...taskInput,
-    completed: false,
-  };
-
-  mockTasks = [newTask, ...mockTasks];
-
-  return newTask;
+  return response.data;
 }
 
 export async function updateTask(
   taskId: number,
-  updates: Partial<Task>
+  updates: UpdateTask,
+  token: string
 ): Promise<Task> {
-  await delay(400);
+  const response = await apiRequest<TaskResponse>(`/api/tasks/${taskId}`, {
+    method: 'PUT',
+    body: updates,
+    token,
+  });
 
-  const taskExists = mockTasks.some((task) => task.id === taskId);
-
-  if (!taskExists) {
-    throw new Error('Task not found.');
-  }
-
-  mockTasks = mockTasks.map((task) =>
-    task.id === taskId ? { ...task, ...updates } : task
-  );
-
-  const updatedTask = mockTasks.find((task) => task.id === taskId);
-
-  if (!updatedTask) {
-    throw new Error('Could not update task.');
-  }
-
-  return updatedTask;
+  return response.data;
 }
 
-export async function deleteTask(taskId: number): Promise<void> {
-  await delay(400);
+export async function deleteTask(
+  taskId: number,
+  token: string
+): Promise<string> {
+  const response = await apiRequest<DeleteTaskResponse>(
+    `/api/tasks/${taskId}`,
+    {
+      method: 'DELETE',
+      token,
+    }
+  );
 
-  const taskExists = mockTasks.some((task) => task.id === taskId);
-
-  if (!taskExists) {
-    throw new Error('Task not found.');
-  }
-
-  mockTasks = mockTasks.filter((task) => task.id !== taskId);
+  return response.message;
 }

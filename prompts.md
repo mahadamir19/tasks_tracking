@@ -458,3 +458,120 @@ Frontend integration was not added yet because this step focuses only on backend
 ### Final Result
 
 The backend task API is now protected with JWT authentication, and task deletion is restricted to admin users.
+
+## Prompt 14 — Update Backend Tests for Auth-Protected Task Routes
+
+**Tool Used:** Codex Agent
+
+### Prompt
+
+I am working on Week 3 of my task manager app. The task routes are now protected with JWT authentication and task deletion is admin-only.
+
+Go through the backend tests and update them so they cover authentication, protected CRUD routes, missing token errors, normal user access, admin access, validation errors, and forbidden actions.
+
+### AI Response Summary
+
+Codex Agent updated the backend API tests to account for JWT-protected task routes. The tests now create normal and admin users, log them in to get tokens, and use those tokens to test protected task CRUD behavior.
+
+### My Review
+
+I reviewed the updated tests and confirmed that they now match the Week 3 backend behavior. The tests check authentication, ownership-based task access, admin-only deletion, validation failures, invalid IDs, and missing task errors.
+
+### Changes Accepted
+
+* Added tests for user registration.
+* Added tests for user login.
+* Added tests for invalid login.
+* Added tests for duplicate registration.
+* Added tests for missing JWT token.
+* Updated task CRUD tests to use Bearer tokens.
+* Added tests for normal users only seeing their own tasks.
+* Added tests for admin users seeing all tasks.
+* Added tests for forbidden access to another user’s task.
+* Added tests for admin-only task deletion.
+
+### Changes Rejected or Modified
+
+Frontend integration tests were not added in this step because this task focused only on backend API tests after authentication and authorization.
+
+### Final Result
+
+The backend test suite now covers Week 3 authentication, authorization, protected task CRUD behavior, and important error paths.
+
+## Prompt 15 — Connect Frontend to Backend with Authentication
+
+**Tool Used:** Codex Agent
+
+### Prompt
+
+I am working on Week 3 of my task manager app. The NestJS backend now has JWT authentication and protected task routes.
+
+Go through the week1-frontend-app folder and connect the React frontend to the backend. Add login and register pages, store the JWT access token in localStorage, protect the task routes, and replace the mock task API with real backend API calls. The frontend should support login, viewing tasks, adding tasks, updating tasks, and handling the admin-only delete rule.
+
+### AI Response Summary
+
+Codex Agent connected the React frontend to the NestJS backend. It added frontend authentication, JWT storage, protected routes, real auth API calls, and real task API calls using the backend endpoints.
+
+### My Review
+
+I reviewed the implementation and confirmed that the frontend now uses the backend instead of mock task data. The app supports login-based access, and task requests include the JWT token in the Authorization header.
+
+### Changes Accepted
+
+* Added backend API request helper.
+* Added login page.
+* Added register page.
+* Added AuthContext.
+* Added JWT storage in localStorage.
+* Added protected frontend routes.
+* Updated navigation for login/logout state.
+* Replaced mock task API with real backend API calls.
+* Updated task list to load tasks from the backend.
+* Updated add task flow to create tasks through the backend.
+* Updated task update/delete actions to use backend endpoints.
+
+### Changes Rejected or Modified
+
+No new backend authentication logic was added in this step because the backend auth was already implemented. This step focused on frontend-backend integration.
+
+### Final Result
+
+The frontend is now connected to the backend and supports login-based task management with JWT-protected API calls.
+
+## Prompt 16 — Add Happy Path Integration Test
+
+**Tool Used:** Codex Agent
+
+### Prompt
+
+I am working on Week 3 of my task manager app. The backend now has JWT authentication, protected task routes, and admin-only task deletion.
+
+Go through the backend tests and add one integration test that runs the happy path end-to-end. The test should register a user, log in, create a task, fetch tasks, update the task, fetch it again, delete it using an admin token, and confirm it was deleted.
+
+### AI Response Summary
+
+Codex Agent added a happy path integration test using Vitest and Supertest. The test runs through the main backend flow using real API requests against the NestJS app.
+
+### My Review
+
+I reviewed the test and confirmed that it verifies the complete auth and task workflow instead of only testing isolated endpoints. It covers registration, login, JWT-protected task creation, task listing, task update, single task fetch, admin deletion, and deleted-task verification.
+
+### Changes Accepted
+
+- Added an end-to-end happy path integration test.
+- Tested user registration.
+- Tested user login.
+- Tested JWT-protected task creation.
+- Tested fetching authenticated user tasks.
+- Tested updating a task.
+- Tested fetching a single task.
+- Tested admin-only task deletion.
+- Tested that deleted tasks return 404.
+
+### Changes Rejected or Modified
+
+No frontend browser automation was added in this step because the requirement could be satisfied with an API-level integration test using Supertest.
+
+### Final Result
+
+The backend now includes a Week 3 happy path integration test covering auth and CRUD behavior end-to-end.

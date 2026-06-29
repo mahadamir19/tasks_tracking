@@ -12,15 +12,12 @@ describe('TaskCard', () => {
     priority: 'high',
     dueDate: '2099-12-31',
     completed: false,
+    userId: 1,
   };
 
   it('renders task details correctly', () => {
     render(
-      <TaskCard
-        task={task}
-        onToggleComplete={vi.fn()}
-        onDeleteTask={vi.fn()}
-      />
+      <TaskCard task={task} onToggleComplete={vi.fn()} onDeleteTask={vi.fn()} />
     );
 
     expect(screen.getByText('Finish frontend tests')).toBeInTheDocument();
