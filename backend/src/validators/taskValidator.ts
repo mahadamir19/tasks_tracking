@@ -14,7 +14,6 @@ export const createTaskSchema = z.object({
   description: z.string().trim().optional(),
   priority: prioritySchema.default('medium'),
   dueDate: dueDateSchema,
-  userId: z.number().int().positive('User ID must be a positive number.'),
 });
 
 export const updateTaskSchema = z

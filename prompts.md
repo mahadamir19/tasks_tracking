@@ -387,3 +387,74 @@ No frontend tests or authentication tests were added in this step. Authenticatio
 ### Final Result
 
 The backend now has API tests for the main NestJS REST endpoints and error paths, completing the testing requirement for the Week 2 backend task.
+
+## Prompt 11 — Add JWT Authentication Foundation
+
+**Tool Used:** Codex Agent
+
+### Prompt
+
+I am starting Week 3 of my task manager app. Go through the NestJS backend and add the authentication foundation.
+
+Add user registration and login using JWT authentication. Store hashed passwords, add a role field to the User model, and return a JWT token on successful login. Keep this focused on authentication only for now. Do not connect the frontend yet.
+
+### AI Response Summary
+
+Codex Agent helped add the initial JWT authentication setup to the NestJS backend. It updated the user model, added password hashing, and planned register/login endpoints for authentication.
+
+### My Review
+
+I reviewed the auth setup and confirmed that this is the correct first step for Week 3 before protecting task routes or connecting the frontend.
+
+### Changes Accepted
+
+- Added authentication-related dependencies.
+- Updated the User model with password hash and role fields.
+- Planned register and login endpoints.
+- Added JWT-based authentication foundation.
+
+### Changes Rejected or Modified
+
+Frontend integration and role-based route protection were not added yet because this step only covers the initial authentication foundation.
+
+### Final Result
+
+The backend is ready for implementing JWT registration and login as the first Week 3 task.
+
+## Prompt 13 — Protect Task Routes with JWT and Roles
+
+**Tool Used:** Codex Agent
+
+### Prompt
+
+I am working on Week 3 of my task manager app. Go through the NestJS backend and protect the task routes using JWT authentication.
+
+Use the JWT token from login to identify the current user. Make task creation use the authenticated user instead of taking userId from the request body. Add a role-based authorization rule so only admin users can delete tasks. Keep frontend integration for a later step.
+
+### AI Response Summary
+
+Codex Agent added JWT-based route protection for the task API. It created an auth guard to verify Bearer tokens, added a roles decorator and roles guard, and updated task routes to use the authenticated user from the JWT payload.
+
+### My Review
+
+I reviewed the implementation and confirmed that task routes are now protected. Normal users can access their own tasks, while delete access is restricted to admin users as the role-based authorization rule.
+
+### Changes Accepted
+
+* Added JWT auth guard.
+* Added authenticated user request type.
+* Added roles decorator.
+* Added roles guard.
+* Protected task routes with JWT authentication.
+* Updated task creation to use the authenticated user ID.
+* Updated task access to respect task ownership.
+* Added admin-only delete rule.
+* Updated seed data with an admin user for testing.
+
+### Changes Rejected or Modified
+
+Frontend integration was not added yet because this step focuses only on backend authentication and authorization.
+
+### Final Result
+
+The backend task API is now protected with JWT authentication, and task deletion is restricted to admin users.

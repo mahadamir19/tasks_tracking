@@ -1,10 +1,12 @@
 import {
   BadRequestException,
+  ForbiddenException,
   HttpException,
   Injectable,
   InternalServerErrorException,
   NotFoundException,
 } from '@nestjs/common';
+import type { AuthUser } from '../auth/types/auth-user.type';
 import { PrismaService } from '../prisma/prisma.service';
 import {
   createTaskSchema,
@@ -19,28 +21,22 @@ export class TasksService {
     const taskId = Number(id);
 
     if (!Number.isInteger(taskId) || taskId <= 0) {
-      return null;
+      throw new BadRequestException({
+        message: 'Task ID must be a positive number.',
+      });
     }
 
     return taskId;
   }
 
-  async findAll(userIdQuery?: string) {
+  private canAccessTask(taskUserId: number, user: AuthUser) {
+    return user.role === 'admin' || taskUserId === user.id;
+  }
+
+  async findAll(user: AuthUser) {
     try {
-      let userId: number | undefined;
-
-      if (userIdQuery) {
-        userId = Number(userIdQuery);
-
-        if (!Number.isInteger(userId) || userId <= 0) {
-          throw new BadRequestException({
-            message: 'userId must be a positive number.',
-          });
-        }
-      }
-
       const tasks = await this.prisma.task.findMany({
-        where: userId ? { userId } : undefined,
+        where: user.role === 'admin' ? undefined : { userId: user.id },
         orderBy: {
           createdAt: 'desc',
         },
@@ -50,6 +46,7 @@ export class TasksService {
               id: true,
               name: true,
               email: true,
+              role: true,
             },
           },
         },
@@ -69,15 +66,9 @@ export class TasksService {
     }
   }
 
-  async findOne(id: string) {
+  async findOne(id: string, user: AuthUser) {
     try {
       const taskId = this.parseTaskId(id);
-
-      if (!taskId) {
-        throw new BadRequestException({
-          message: 'Task ID must be a positive number.',
-        });
-      }
 
       const task = await this.prisma.task.findUnique({
         where: {
@@ -89,6 +80,7 @@ export class TasksService {
               id: true,
               name: true,
               email: true,
+              role: true,
             },
           },
         },
@@ -97,6 +89,12 @@ export class TasksService {
       if (!task) {
         throw new NotFoundException({
           message: 'Task not found.',
+        });
+      }
+
+      if (!this.canAccessTask(task.userId, user)) {
+        throw new ForbiddenException({
+          message: 'You do not have permission to access this task.',
         });
       }
 
@@ -114,7 +112,7 @@ export class TasksService {
     }
   }
 
-  async create(body: unknown) {
+  async create(body: unknown, user: AuthUser) {
     try {
       const validation = createTaskSchema.safeParse(body);
 
@@ -125,19 +123,7 @@ export class TasksService {
         });
       }
 
-      const { title, description, priority, dueDate, userId } = validation.data;
-
-      const user = await this.prisma.user.findUnique({
-        where: {
-          id: userId,
-        },
-      });
-
-      if (!user) {
-        throw new NotFoundException({
-          message: 'User not found.',
-        });
-      }
+      const { title, description, priority, dueDate } = validation.data;
 
       const task = await this.prisma.task.create({
         data: {
@@ -145,7 +131,7 @@ export class TasksService {
           description,
           priority,
           dueDate: new Date(dueDate),
-          userId,
+          userId: user.id,
         },
       });
 
@@ -164,15 +150,9 @@ export class TasksService {
     }
   }
 
-  async update(id: string, body: unknown) {
+  async update(id: string, body: unknown, user: AuthUser) {
     try {
       const taskId = this.parseTaskId(id);
-
-      if (!taskId) {
-        throw new BadRequestException({
-          message: 'Task ID must be a positive number.',
-        });
-      }
 
       const validation = updateTaskSchema.safeParse(body);
 
@@ -192,6 +172,12 @@ export class TasksService {
       if (!existingTask) {
         throw new NotFoundException({
           message: 'Task not found.',
+        });
+      }
+
+      if (!this.canAccessTask(existingTask.userId, user)) {
+        throw new ForbiddenException({
+          message: 'You do not have permission to update this task.',
         });
       }
 
@@ -227,12 +213,6 @@ export class TasksService {
   async remove(id: string) {
     try {
       const taskId = this.parseTaskId(id);
-
-      if (!taskId) {
-        throw new BadRequestException({
-          message: 'Task ID must be a positive number.',
-        });
-      }
 
       const existingTask = await this.prisma.task.findUnique({
         where: {
