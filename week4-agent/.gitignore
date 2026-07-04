@@ -1,0 +1,6 @@
+.env
+sample.txt
+main.py
+venv/
+.venv/
+__pycache__/

@@ -269,8 +269,6 @@ The backend now has Prisma ORM configured with a SQLite database, User and Task 
 
 **Tool Used:** Codex Agent
 
-**Date:** [Add date]
-
 ### Prompt
 
 I am working on Week 2 of my task manager backend. Go through the backend folder and add CRUD REST API routes for tasks using NestJS.
@@ -575,3 +573,106 @@ No frontend browser automation was added in this step because the requirement co
 ### Final Result
 
 The backend now includes a Week 3 happy path integration test covering auth and CRUD behavior end-to-end.
+
+# Prompt 17 — Scaffold the Agentic Environment and Free LLM
+
+**Tool Used:** Codex Agent  
+
+## Prompt
+
+I am starting Phase 2 (Agentic AI). Create a new folder named `week4-agent` and scaffold a Python environment for building a LangGraph agent.
+
+Set up a virtual environment, a `requirements.txt` containing `langgraph`, `langchain-core`, `langchain-openai`, `python-dotenv`, and `pypdf`. Then, create a `main.py` file that initializes a LangChain `ChatOpenAI` client pointing to the OpenRouter API base URL (`https://openrouter.ai/api/v1`) so I can use the free model `meta-llama/llama-3-8b-instruct`. Keep the implementation limited to just the LLM initialization and a simple test completion.
+
+## AI Response Summary
+
+Codex Agent created the `week4-agent` directory and scaffolded the Python LangGraph environment. It set up the `requirements.txt` with the necessary dependencies, generated a `.env` template for the OpenRouter API key, and wrote a `main.py` script that successfully initializes the LLM using OpenRouter's free tier and runs a basic test prompt.
+
+## My Review
+
+I reviewed the environment setup and confirmed that it bypasses paid API costs by properly configuring the OpenRouter endpoint for free open-source models. This establishes the necessary baseline for building out the agent primitives before adding complex tools or routing.
+
+## Changes Accepted
+
+- Created the `week4-agent` directory.
+- Added `requirements.txt` with the required LangChain and LangGraph dependencies.
+- Added a `.env` file for API key management.
+- Added `main.py` with `ChatOpenAI` configured for OpenRouter.
+- Verified the model can generate a basic response.
+
+## Changes Rejected or Modified
+
+- No agent tools, memory, or complex graph logic were added yet, as this step was strictly for environment configuration and validating the free LLM connection.
+
+## Final Result
+
+The Python environment is scaffolded, dependencies are installed, and the application successfully communicates with a free LLM via OpenRouter.
+
+# Prompt 18 — Build the Web-Search Skill
+
+**Tool Used:** Codex Agent
+
+## Prompt
+
+I am working on Phase 2 of my internship. Go into the `week4-agent` folder and add a web-search skill for the agent.
+
+Create a new file called `tools.py`. Inside, use the `@tool` decorator from LangChain to define a function called `web_search` that takes a query string. Use the `requests` library to hit the free SerpAPI developer API (read the API key from the `.env` file). The function should parse the JSON response and return a clean text summary of the top organic search results.
+
+## AI Response Summary
+
+Codex Agent created `tools.py` and implemented the `web_search` skill using the `@tool` decorator. It integrated the search API using the `requests` library, handled the API key through environment variables, and implemented parsing logic to extract and return the textual snippets from the top three organic search results.
+
+## My Review
+
+I reviewed the implementation and confirmed it satisfies the project requirements for adding a web-search capability to the research agent. The tool is properly typed and decorated, making it compatible with LangGraph's tool node execution. It performs live API requests instead of relying on mock data.
+
+## Changes Accepted
+
+- Created `tools.py`.
+- Added the `web_search` function using the `@tool` decorator.
+- Implemented HTTP request logic targeting the SerpAPI endpoint.
+- Added JSON parsing to extract the top organic search snippets.
+- Added error handling for missing API keys and HTTP request failures.
+
+## Changes Rejected or Modified
+
+- Verified that no mock data was used; the tool performs live requests to the SerpAPI endpoint in accordance with the project requirements.
+
+## Final Result
+
+The agent now includes a fully functional web-search skill registered as a LangChain tool. It can retrieve live search results from the internet, parse the top organic results, and return a clean text summary for use within the agent workflow.
+
+# Prompt 19 — Build the File-Read Plugin
+
+**Tool Used:** Codex Agent  
+
+## Prompt
+
+I am working on Phase 2 of my internship. Go into the `tools.py` file in the `week4-agent` folder and add a file-read plugin.
+
+Define a new tool called `read_local_file` using the `@tool` decorator. It should take a file path as a string. If the file is a `.txt` file, read and return the text. If the file is a `.pdf` file, use the `pypdf` library to extract and return the text from all pages. Handle cases where the file does not exist.
+
+## AI Response Summary
+
+Codex Agent appended the `read_local_file` plugin to `tools.py`. It implemented logic to detect the file extension, using standard Python file I/O for `.txt` files and the `pypdf` `PdfReader` class to extract text from all pages of PDF documents. The implementation also includes error handling for missing files and unsupported file formats.
+
+## My Review
+
+I reviewed the implementation and confirmed it successfully adds a file-read plugin that enables the agent to process both `.txt` and `.pdf` files. The tool correctly parses file contents and returns them as plain text, making them suitable for use within the LLM's context window.
+
+## Changes Accepted
+
+- Added the `read_local_file` tool to `tools.py`.
+- Implemented `.txt` file reading using Python's built-in `open()` function.
+- Implemented `.pdf` text extraction using the `pypdf` library.
+- Added an `os.path.exists()` check to handle missing files.
+- Added error handling for unreadable PDF files and unsupported file types.
+
+## Changes Rejected or Modified
+
+- Ensured the tool remains read-only with no file writing or execution capabilities.
+- Restricted supported file types to `.txt` and `.pdf` to align with the project requirements and maintain security.
+
+## Final Result
+
+The agent's toolset now includes a file-read plugin capable of reading local text and PDF documents. This enables the agent to ingest document contents as context while safely handling missing files and unsupported formats.
