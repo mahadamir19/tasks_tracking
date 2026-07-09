@@ -676,3 +676,40 @@ I reviewed the implementation and confirmed it successfully adds a file-read plu
 ## Final Result
 
 The agent's toolset now includes a file-read plugin capable of reading local text and PDF documents. This enables the agent to ingest document contents as context while safely handling missing files and unsupported formats.
+
+
+# Prompt 20 — Implement the Timestamp Hook and Memory Layer
+
+**Tool Used:** Codex Agent  
+
+## Prompt
+
+I am working on Phase 2 of my internship. Update `main.py` in the `week4-agent` folder to assemble the LangGraph agent with memory and a pre-action hook.
+
+First, create a hook that logs every tool call with timestamps. Subclass LangChain's `BaseCallbackHandler`, override `on_tool_start`, and print the tool name, arguments, and the exact UTC timestamp.
+
+Next, define an `AgentState` `TypedDict` using LangGraph's `add_messages` reducer so the agent recalls facts from earlier in the session. Finally, wire the LLM, the tools (`web_search` and `read_local_file`), and the state together using LangGraph's `create_react_agent`.
+
+## AI Response Summary
+
+Codex Agent updated `main.py` to assemble the complete LangGraph agent pipeline. It implemented a `ToolTimestampLogger` callback to intercept and log tool executions with UTC timestamps. It also defined an `AgentState` using the `add_messages` reducer to maintain conversational memory and configured the agent with `create_react_agent` to integrate the LLM and the available tools.
+
+## My Review
+
+I reviewed the implementation and confirmed it satisfies the core requirements for the project. The callback handler correctly logs tool invocations with timestamps, while the `AgentState` enables in-session memory through LangGraph's message reducer. The agent is properly configured to use both the `web_search` and `read_local_file` tools within the ReAct execution loop.
+
+## Changes Accepted
+
+- Added the `ToolTimestampLogger` class by subclassing `BaseCallbackHandler`.
+- Implemented UTC timestamp logging within the `on_tool_start` callback.
+- Added the `AgentState` `TypedDict` using `Annotated` and the `add_messages` reducer.
+- Imported and registered the `web_search` and `read_local_file` tools from `tools.py`.
+- Instantiated the LangGraph ReAct agent using `create_react_agent`.
+
+## Changes Rejected or Modified
+
+- Did not implement a vector database or long-term memory layer, as the `add_messages` reducer provides sufficient in-context memory for the current phase of the project.
+
+## Final Result
+
+The agent framework is now fully assembled with a ReAct architecture, persistent session memory, and a callback hook that logs every tool execution with precise UTC timestamps. These additions provide multi-step reasoning, conversational context retention, and improved observability during agent execution.
