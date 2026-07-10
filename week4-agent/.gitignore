@@ -1,7 +1,0 @@
-.env
-knowledge.txt
-test.py
-venv/
-.venv/
-__pycache__/
-log.txt
