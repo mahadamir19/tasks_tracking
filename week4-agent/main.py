@@ -23,7 +23,7 @@ llm = ChatGoogleGenerativeAI(
     google_api_key=os.getenv("GOOGLE_API_KEY"),
 )
 
-tools = [read_local_file]
+tools = [web_search, read_local_file]
 
 memory = MemorySaver()
 logger = ToolTimestampLogger()
